@@ -1,0 +1,27 @@
+{
+  "spec": "openexecution.org/conformance/idel-structure/v1",
+  "vectors": [
+    {
+      "id": "structure-v1-lowercase-native-valid",
+      "input": "valid/lowercase-native.idel",
+      "valid": true
+    },
+    {
+      "id": "structure-v1-external-case-preserved-valid",
+      "input": "valid/external-case.idel",
+      "valid": true
+    },
+    {
+      "id": "structure-v1-uppercase-command-invalid",
+      "input": "invalid/uppercase-command.idel",
+      "valid": false,
+      "reason": "IDEL_STRUCTURE_INVALID_COMMAND_NAME"
+    },
+    {
+      "id": "structure-v1-camel-field-invalid",
+      "input": "invalid/camel-field.idel",
+      "valid": false,
+      "reason": "IDEL_STRUCTURE_INVALID_FIELD_PATH"
+    }
+  ]
+}

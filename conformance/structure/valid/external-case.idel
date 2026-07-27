@@ -1,0 +1,6 @@
+@idel 1.0
+
+define.source.repository "GitHub-API" {
+  coordinate = git("https://github.com/Nextera/CaseSensitive.git")
+  revision = commit("A3DD0344E925F4CFD82B2C4CB29E02CC8D39212B")
+}

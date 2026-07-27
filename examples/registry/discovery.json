@@ -1,0 +1,18 @@
+{
+  "spec": "openexecution.org/idel-registry/v1",
+  "kind": "public",
+  "api": "https://packages.idel.world/v1",
+  "blobs": "https://cdn.idel.world/blobs",
+  "identity": "https://key.idel.world",
+  "evidence": "https://trust.idel.world",
+  "capabilities": [
+    "packages",
+    "search",
+    "trusted-publishing",
+    "provenance",
+    "sbom",
+    "osv",
+    "events"
+  ],
+  "rootMetadata": "https://packages.idel.world/tuf/root.json"
+}

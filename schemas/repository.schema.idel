@@ -1,0 +1,25 @@
+@idel 1.0
+
+define.schema.resource "repository_catalog" {
+  namespace = "org.openexecution.repository"
+
+  field.schema.command "providers" {
+    required = true
+    repeated = true
+  }
+  field.schema.enum "kind" {
+    values = [
+      repository.npm,
+      repository.maven,
+      repository.git,
+      repository.oci,
+      repository.idel
+    ]
+  }
+  field.schema.uri "endpoint" {
+    required = true
+  }
+  field.schema.reference "adapter" {
+    required = true
+  }
+}

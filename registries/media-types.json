@@ -1,0 +1,69 @@
+{
+  "spec": "openexecution.org/registry/media-types/v1",
+  "mediaTypes": [
+    {
+      "mediaType": "text/vnd.idel.structure;version=1",
+      "object": "Human-authored IDEL Structure source"
+    },
+    {
+      "mediaType": "application/vnd.idel.canonical.v1+cbor",
+      "object": "Canonical compiled IDEL Structure object"
+    },
+    {
+      "mediaType": "text/vnd.idel.package;version=1",
+      "object": "Human-authored package.idel manifest"
+    },
+    {
+      "mediaType": "application/vnd.idel.package.v1+cbor",
+      "object": "Canonical IDEL package metadata"
+    },
+    {
+      "mediaType": "application/vnd.idel.bundle.v1+tar+zstd",
+      "object": "Immutable deterministic IDEL bundle"
+    },
+    {
+      "mediaType": "application/vnd.idel.lock.v1+cbor",
+      "object": "Canonical exact IDEL dependency graph"
+    },
+    {
+      "mediaType": "application/vnd.idel.registry.discovery.v1+json",
+      "object": "IDEL registry discovery document"
+    },
+    {
+      "mediaType": "application/vnd.idel.registry.package-version.v1+json",
+      "object": "Immutable IDEL registry package-version metadata"
+    },
+    {
+      "mediaType": "application/vnd.idel.registry.package-versions.v1+json",
+      "object": "Paginated IDEL registry package-version listing"
+    },
+    {
+      "mediaType": "application/vnd.idel.registry.root.v1+json",
+      "object": "IDEL registry trust-root and format metadata"
+    },
+    {
+      "mediaType": "application/vnd.idel.registry.event.v1+json",
+      "object": "Immutable IDEL registry lifecycle event"
+    },
+    {
+      "mediaType": "application/vnd.idel.authority-request.v1+json",
+      "object": "Hash-bound authority request"
+    },
+    {
+      "mediaType": "application/vnd.idel.evidence.v1+json",
+      "object": "Governed evidence receipt"
+    },
+    {
+      "mediaType": "application/vnd.idel.policy-decision.v1+json",
+      "object": "Policy decision and obligations"
+    },
+    {
+      "mediaType": "application/vnd.idel.conformance.v1+json",
+      "object": "Conformance result"
+    },
+    {
+      "mediaType": "application/vnd.idel.container.config.v1+json",
+      "object": "IDEL Container configuration"
+    }
+  ]
+}

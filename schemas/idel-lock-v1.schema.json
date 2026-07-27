@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openexecution.org/schemas/idel-lock-v1.schema.json",
+  "title": "IDEL Lock v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["lockVersion", "projectDigest", "registries", "packages", "resolution"],
+  "properties": {
+    "lockVersion": { "const": 1 },
+    "projectDigest": { "$ref": "#/$defs/digest" },
+    "registries": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["discoveryDigest"],
+        "properties": {
+          "discoveryDigest": { "$ref": "#/$defs/digest" }
+        }
+      }
+    },
+    "packages": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/packageRecord" }
+    },
+    "resolution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["idelVersion", "policyDigest"],
+      "properties": {
+        "createdAt": { "type": "string", "format": "date-time" },
+        "idelVersion": { "type": "string" },
+        "policyDigest": { "$ref": "#/$defs/digest" }
+      }
+    }
+  },
+  "$defs": {
+    "digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "packageRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["registry", "bundle", "publisher", "signature", "provenance", "sbom", "trustLevel", "permissionsDigest", "dependencies"],
+      "properties": {
+        "registry": { "type": "string", "format": "uri" },
+        "bundle": { "$ref": "#/$defs/digest" },
+        "publisher": { "type": "string", "minLength": 1 },
+        "signature": { "$ref": "#/$defs/digest" },
+        "provenance": { "type": "string", "minLength": 1 },
+        "sbom": { "$ref": "#/$defs/digest" },
+        "trustLevel": { "enum": ["L0", "L1", "L2", "L3", "L4"] },
+        "permissionsDigest": { "$ref": "#/$defs/digest" },
+        "dependencies": {
+          "type": "object",
+          "additionalProperties": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

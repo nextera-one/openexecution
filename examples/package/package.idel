@@ -1,0 +1,28 @@
+@idel 1.0
+
+define.package.manifest "@openexecution/hello" {
+  version = semver("1.0.0")
+  summary = "Minimal conforming IDEL package"
+  license = spdx("Apache-2.0")
+  repository = git("https://github.com/nextera-one/openexecution")
+
+  export.intent "hello" {
+    source = path("intents/hello.idel")
+  }
+
+  configure.runtime.engine "idel" {
+    version = range(">=1.0.0 <2.0.0")
+    trust = trust.l0.declarative
+  }
+
+  authorize.publisher.namespace "@openexecution" {
+    authority = idelkey("https://key.idel.world")
+    required_approvals = 1
+  }
+
+  require.evidence.release {
+    provenance = required
+    sbom = required
+    conformance = ["idel-package-v1"]
+  }
+}

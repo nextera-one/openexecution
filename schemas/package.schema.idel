@@ -1,0 +1,32 @@
+@idel 1.0
+
+define.schema.resource "package_manifest" {
+  namespace = "org.openexecution.package"
+
+  field.schema.package "name" {
+    required = true
+  }
+  field.schema.semver "version" {
+    required = true
+  }
+  field.schema.text "summary" {
+    required = true
+    maximum_length = 280
+  }
+  field.schema.spdx "license" {
+    required = true
+  }
+  field.schema.command "exports" {
+    required = true
+    minimum = 1
+  }
+  field.schema.command "runtime" {
+    required = true
+  }
+  field.schema.command "publisher" {
+    required = true
+  }
+  field.schema.command "evidence" {
+    required = true
+  }
+}

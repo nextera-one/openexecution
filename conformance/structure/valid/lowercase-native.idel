@@ -1,0 +1,7 @@
+@idel 1.0
+
+define.container.service "api" {
+  read_only_root = true
+  memory_limit = bytes("512mib")
+  trust = trust.l1.portable
+}

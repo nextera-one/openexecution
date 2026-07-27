@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openexecution.org/schemas/idel-registry-discovery-v1.schema.json",
+  "title": "IDEL Registry Discovery v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["spec", "kind", "api", "blobs", "identity", "evidence", "capabilities", "rootMetadata"],
+  "properties": {
+    "spec": { "const": "openexecution.org/idel-registry/v1" },
+    "kind": { "enum": ["public", "private", "mirror", "federated"] },
+    "api": { "type": "string", "format": "uri" },
+    "blobs": { "type": "string", "format": "uri" },
+    "identity": { "type": "string", "format": "uri" },
+    "evidence": { "type": "string", "format": "uri" },
+    "capabilities": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    },
+    "rootMetadata": { "type": "string", "format": "uri" }
+  }
+}

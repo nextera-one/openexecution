@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openexecution.org/schemas/idel-registry-event-v1.schema.json",
+  "title": "IDEL Registry Event v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["spec", "type", "subject", "version", "recordDigest", "occurredAt"],
+  "properties": {
+    "spec": {
+      "const": "openexecution.org/idel-registry/event/v1"
+    },
+    "type": {
+      "enum": [
+        "package.version.published",
+        "package.version.deprecated",
+        "package.version.yanked",
+        "package.version.quarantined",
+        "package.version.revoked"
+      ]
+    },
+    "subject": {
+      "type": "string",
+      "pattern": "^@[a-z0-9-]{1,64}/[a-z0-9-]{1,64}$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?(?:\\+[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?$"
+    },
+    "recordDigest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "occurredAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

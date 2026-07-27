@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openexecution.org/schemas/idel-package-version-v1.schema.json",
+  "title": "IDEL Registry Package Version v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["spec", "name", "version", "bundle", "manifestDigest", "publisher", "signature", "provenance", "sbom", "trustLevel", "permissionsDigest", "dependencies", "lifecycle"],
+  "properties": {
+    "spec": { "const": "openexecution.org/idel-registry/package-version/v1" },
+    "name": {
+      "type": "string",
+      "pattern": "^@[a-z0-9-]{1,64}/[a-z0-9-]{1,64}$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?(?:\\+[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?$"
+    },
+    "bundle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["digest", "size", "url"],
+      "properties": {
+        "digest": { "$ref": "#/$defs/digest" },
+        "size": { "type": "integer", "minimum": 1 },
+        "url": { "type": "string", "format": "uri" }
+      }
+    },
+    "manifestDigest": { "$ref": "#/$defs/digest" },
+    "publisher": { "type": "string", "minLength": 1 },
+    "signature": { "$ref": "#/$defs/digest" },
+    "provenance": { "type": "string", "minLength": 1 },
+    "sbom": { "$ref": "#/$defs/digest" },
+    "trustLevel": { "enum": ["L0", "L1", "L2", "L3", "L4"] },
+    "permissionsDigest": { "$ref": "#/$defs/digest" },
+    "dependencies": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^@[a-z0-9-]{1,64}/[a-z0-9-]{1,64}$"
+      },
+      "additionalProperties": { "type": "string", "minLength": 1 }
+    },
+    "lifecycle": {
+      "enum": ["published", "deprecated", "yanked", "quarantined", "revoked"]
+    }
+  },
+  "$defs": {
+    "digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    }
+  }
+}

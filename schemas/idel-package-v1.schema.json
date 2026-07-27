@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openexecution.org/schemas/idel-package-v1.schema.json",
+  "title": "IDEL Package Manifest v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["spec", "name", "version", "summary", "license", "exports", "runtime", "permissions", "publisher", "evidence"],
+  "properties": {
+    "spec": { "const": "openexecution.org/idel-package/v1" },
+    "name": {
+      "type": "string",
+      "pattern": "^@[a-z0-9-]{1,64}/[a-z0-9-]{1,64}$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?(?:\\+[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?$"
+    },
+    "summary": { "type": "string", "minLength": 1, "maxLength": 280 },
+    "license": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "homepage": { "type": "string", "format": "uri" },
+    "repository": { "type": "string", "format": "uri" },
+    "sourceRevision": { "type": "string", "minLength": 1, "maxLength": 256 },
+    "exports": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "intents": { "$ref": "#/$defs/pathList" },
+        "schemas": { "$ref": "#/$defs/pathList" },
+        "policies": { "$ref": "#/$defs/pathList" },
+        "profiles": { "$ref": "#/$defs/pathList" },
+        "wasm": { "$ref": "#/$defs/pathList" }
+      },
+      "minProperties": 1
+    },
+    "dependencies": { "$ref": "#/$defs/dependencyMap" },
+    "devDependencies": { "$ref": "#/$defs/dependencyMap" },
+    "peerDependencies": { "$ref": "#/$defs/dependencyMap" },
+    "optionalDependencies": { "$ref": "#/$defs/dependencyMap" },
+    "runtime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["trustLevel", "engines"],
+      "properties": {
+        "trustLevel": { "enum": ["L0", "L1", "L2", "L3", "L4"] },
+        "engines": {
+          "type": "object",
+          "additionalProperties": { "type": "string", "minLength": 1 }
+        },
+        "entryPoints": {
+          "type": "object",
+          "additionalProperties": { "type": "string", "minLength": 1 }
+        },
+        "limits": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "cpuMillis": { "type": "integer", "minimum": 1 },
+            "memoryMiB": { "type": "integer", "minimum": 1 }
+          }
+        },
+        "platforms": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        }
+      }
+    },
+    "permissions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "data": { "type": "array", "items": { "$ref": "#/$defs/dataPermission" } },
+        "network": { "type": "array", "items": { "$ref": "#/$defs/capabilityPermission" } },
+        "secrets": { "type": "array", "items": { "$ref": "#/$defs/capabilityPermission" } },
+        "filesystem": { "type": "array", "items": { "$ref": "#/$defs/capabilityPermission" } },
+        "subprocess": { "type": "array", "items": { "$ref": "#/$defs/capabilityPermission" } },
+        "device": { "type": "array", "items": { "$ref": "#/$defs/capabilityPermission" } },
+        "identity": { "type": "array", "items": { "$ref": "#/$defs/capabilityPermission" } },
+        "system": { "type": "array", "items": { "$ref": "#/$defs/capabilityPermission" } }
+      }
+    },
+    "publisher": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["namespace", "authority"],
+      "properties": {
+        "namespace": { "type": "string", "pattern": "^@[a-z0-9-]{1,64}$" },
+        "authority": { "type": "string", "minLength": 1 },
+        "requiredApprovals": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["buildProvenance", "sbom", "conformance"],
+      "properties": {
+        "buildProvenance": { "enum": ["required", "optional", "forbidden"] },
+        "sbom": { "enum": ["required", "optional", "forbidden"] },
+        "conformance": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        }
+      }
+    },
+    "extensions": {
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-z0-9.-]+/[a-z0-9._-]+$" }
+    }
+  },
+  "$defs": {
+    "pathList": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "not": { "pattern": "(^/|(^|/)\\.\\.(/|$)|\\\\)" }
+      },
+      "uniqueItems": true
+    },
+    "dependencyMap": {
+      "type": "object",
+      "propertyNames": { "pattern": "^@[a-z0-9-]{1,64}/[a-z0-9-]{1,64}$" },
+      "additionalProperties": { "type": "string", "minLength": 1 }
+    },
+    "dataPermission": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["resource", "actions"],
+      "properties": {
+        "resource": { "type": "string", "minLength": 1 },
+        "actions": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "fields": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        }
+      }
+    },
+    "capabilityPermission": {
+      "oneOf": [
+        { "type": "string", "minLength": 1 },
+        {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": true
+        }
+      ]
+    }
+  }
+}

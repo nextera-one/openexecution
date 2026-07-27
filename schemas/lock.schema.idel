@@ -1,0 +1,18 @@
+@idel 1.0
+
+define.schema.resource "project_lock_graph" {
+  namespace = "org.openexecution.lock"
+
+  field.schema.digest "project" {
+    required = true
+  }
+  field.schema.command "registries" {
+    repeated = true
+  }
+  field.schema.command "packages" {
+    repeated = true
+  }
+  field.schema.command "resolution" {
+    required = true
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openexecution.org/schemas/idel-container-config-v1.schema.json",
+  "title": "IDEL Container Configuration v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["spec", "name", "runtime", "security", "evidence"],
+  "properties": {
+    "spec": { "const": "openexecution.org/idel-container/v1" },
+    "name": { "type": "string", "pattern": "^[a-z0-9-]{1,64}$" },
+    "image": { "type": "object" },
+    "build": { "type": "object" },
+    "runtime": {
+      "type": "object",
+      "required": ["command"],
+      "properties": {
+        "command": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1
+        },
+        "ports": { "type": "array" },
+        "health": { "type": "object" },
+        "resources": { "type": "object" },
+        "permissions": { "type": "object" }
+      }
+    },
+    "security": {
+      "type": "object",
+      "properties": {
+        "user": { "type": "string" },
+        "readOnlyRoot": { "type": "boolean" },
+        "noNewPrivileges": { "type": "boolean" }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "sbom": { "enum": ["required", "optional", "forbidden"] },
+        "provenance": { "enum": ["required", "optional", "forbidden"] },
+        "vulnerabilityPolicy": { "type": "string" }
+      }
+    },
+    "extensions": { "type": "object" }
+  }
+}

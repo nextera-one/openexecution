@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openexecution.org/schemas/idel-evidence-v1.schema.json",
+  "title": "IDEL Evidence Receipt v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["spec", "event", "subject", "actor", "authorityGrant", "policyDigest", "occurredAt", "result", "signature"],
+  "properties": {
+    "spec": { "const": "openexecution.org/idel-evidence/v1" },
+    "event": { "type": "string", "minLength": 1 },
+    "subject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["digest"],
+      "properties": {
+        "name": { "type": "string" },
+        "version": { "type": "string" },
+        "digest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
+      }
+    },
+    "actor": { "type": "string", "minLength": 1 },
+    "authorityGrant": { "type": "string", "minLength": 1 },
+    "registry": { "type": "string", "format": "uri" },
+    "policyDigest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "provenance": { "type": "string" },
+    "sbom": { "type": "string" },
+    "occurredAt": { "type": "string", "format": "date-time" },
+    "result": { "type": "string", "minLength": 1 },
+    "previous": { "type": "string", "pattern": "^openlogs://sha256/[0-9a-f]{64}$" },
+    "signature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["algorithm", "value"],
+      "properties": {
+        "algorithm": { "type": "string", "minLength": 1 },
+        "keyId": { "type": "string", "minLength": 1 },
+        "value": { "type": "string", "minLength": 1 }
+      }
+    },
+    "extensions": { "type": "object" }
+  }
+}

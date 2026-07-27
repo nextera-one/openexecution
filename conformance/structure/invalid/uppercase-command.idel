@@ -1,0 +1,5 @@
+@idel 1.0
+
+Define.Package.Manifest "@openexecution/invalid" {
+  version = semver("1.0.0")
+}
