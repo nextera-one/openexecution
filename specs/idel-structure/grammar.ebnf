@@ -1,0 +1,19 @@
+document    = header, { use | command } ;
+header      = "@idel", version ;
+version     = integer, ".", integer ;
+use         = "use", expression, [ "as", identifier ] ;
+command     = identifier, [ string ], block ;
+block       = "{", { assignment | command }, "}" ;
+assignment  = path, "=", expression ;
+path        = identifier ;
+expression  = string | integer | decimal | boolean | enum | list | constructor ;
+constructor = identifier, "(", [ expression, { ",", expression } ], ")" ;
+list        = "[", [ expression, { ",", expression } ], "]" ;
+enum        = identifier ;
+boolean     = "true" | "false" ;
+
+(* Native identifiers are case-sensitive lowercase ASCII. Commands and enums
+   are dotted. Field paths are lowercase snake_case segments separated by dots.
+   Constructors are lowercase. Quoted external values preserve their required
+   case. Strings are double quoted. Comments begin with # or // and end at the
+   next line. *)

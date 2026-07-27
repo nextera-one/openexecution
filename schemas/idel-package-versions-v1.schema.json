@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openexecution.org/schemas/idel-package-versions-v1.schema.json",
+  "title": "IDEL Registry Package Versions v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["spec", "items"],
+  "properties": {
+    "spec": { "const": "openexecution.org/idel-registry/package-versions/v1" },
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "https://openexecution.org/schemas/idel-package-version-v1.schema.json"
+      }
+    },
+    "nextCursor": { "type": "string", "minLength": 1 }
+  }
+}

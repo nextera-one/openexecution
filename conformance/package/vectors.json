@@ -1,0 +1,23 @@
+{
+  "spec": "openexecution.org/conformance/idel-package/v1",
+  "vectors": [
+    {
+      "id": "package-v1-minimal-valid",
+      "input": "../../examples/package/package.idel",
+      "valid": true,
+      "canonicalSha256": "sha256:3ad74e28781e0cefb0df6aee4e4d88f5a3294305cf7b5e7596af2200899be967"
+    },
+    {
+      "id": "package-v1-unscoped-name-invalid",
+      "input": "invalid/unscoped-name.idel",
+      "valid": false,
+      "reason": "IDEL_PACKAGE_INVALID_NAME"
+    },
+    {
+      "id": "package-v1-parent-traversal-invalid",
+      "input": "invalid/parent-traversal.idel",
+      "valid": false,
+      "reason": "IDEL_PACKAGE_UNSAFE_PATH"
+    }
+  ]
+}

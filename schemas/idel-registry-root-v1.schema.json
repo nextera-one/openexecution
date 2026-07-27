@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openexecution.org/schemas/idel-registry-root-v1.schema.json",
+  "title": "IDEL Registry Root Metadata v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["spec", "packageVersionSpec", "digestAlgorithms", "immutableVersions"],
+  "properties": {
+    "spec": {
+      "const": "openexecution.org/idel-registry/root/v1"
+    },
+    "packageVersionSpec": {
+      "const": "openexecution.org/idel-registry/package-version/v1"
+    },
+    "digestAlgorithms": {
+      "type": "array",
+      "items": {
+        "enum": ["sha256"]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "immutableVersions": {
+      "const": true
+    }
+  }
+}

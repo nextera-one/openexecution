@@ -1,0 +1,45 @@
+@idel 1.0
+
+define.repository.catalog "global" {
+  register.repository.provider "npmjs" {
+    kind = repository.npm
+    endpoint = uri("https://registry.npmjs.org")
+    adapter = package(
+      "@openexecution/adapter-npm",
+      range("^1.0")
+    )
+  }
+
+  register.repository.provider "maven-central" {
+    kind = repository.maven
+    endpoint = uri("https://repo.maven.apache.org/maven2")
+    adapter = package(
+      "@openexecution/adapter-maven",
+      range("^1.0")
+    )
+  }
+
+  register.repository.provider "github" {
+    kind = repository.git
+    endpoint = uri("https://github.com")
+    adapter = package(
+      "@openexecution/adapter-git",
+      range("^1.0")
+    )
+  }
+
+  register.repository.provider "nexrun" {
+    kind = repository.oci
+    endpoint = uri("https://registry.idel.world")
+    adapter = package(
+      "@nexrun/adapter-oci",
+      range("^1.0")
+    )
+  }
+
+  register.repository.provider "idel-world" {
+    kind = repository.idel
+    endpoint = uri("https://packages.idel.world")
+    adapter = builtin
+  }
+}

@@ -1,0 +1,7 @@
+@idel 1.0
+
+define.intent.workflow "hello" {
+  execute.message.show "greeting" {
+    text = "Hello from a verified IDEL package"
+  }
+}

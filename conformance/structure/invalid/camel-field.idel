@@ -1,0 +1,5 @@
+@idel 1.0
+
+define.container.service "invalid" {
+  readOnlyRoot = true
+}
