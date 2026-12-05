@@ -1,0 +1,39 @@
+{
+  "repository": "nextera-one/openexecution",
+  "audited_source_commit": "e47bf54cd8bad92f6df44536707e93877a6a9859",
+  "source_paths": [
+    "adapters/metadata.json",
+    "adapters/*/README.md"
+  ],
+  "note": "Commit containing the metadata and six scaffold READMEs used for this catalog migration. Website generation and licensing were added separately.",
+  "source_files": [
+    {
+      "path": "adapters/metadata.json",
+      "sha256": "812f2e2af736a61b3c1905100a97bc21877d7872246436f8f9d8369e8246143d"
+    },
+    {
+      "path": "adapters/android-shell/README.md",
+      "sha256": "2070036c2261efc070d82f1628a9c13bfc77b6acda7a47275e8780f91ed7b33d"
+    },
+    {
+      "path": "adapters/linux-iptables/README.md",
+      "sha256": "915eb0e1ef72d79dfb0694b9f9ed03ab1e307bb5bf198cd6bb9624dcf72fc4b1"
+    },
+    {
+      "path": "adapters/linux-nftables/README.md",
+      "sha256": "7916e69da730a06a12e0e89b0dab3a6b1fa55c12e17f0e838d185e77934d59d3"
+    },
+    {
+      "path": "adapters/macos-pf/README.md",
+      "sha256": "650e7da5e6c8d4bad3e1786714799750e5f871dab92bfe0e5825b1b302b39ae2"
+    },
+    {
+      "path": "adapters/unix-pf/README.md",
+      "sha256": "f7382123fb08f8aeafc3efca919e970c284068a9119da3b6fc07477a0715a8d9"
+    },
+    {
+      "path": "adapters/windows-firewall/README.md",
+      "sha256": "d93804c468c5b4667557804480d54d24b5866a483f9e3d1c8af4926a63d0acbf"
+    }
+  ]
+}

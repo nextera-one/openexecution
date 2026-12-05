@@ -1,0 +1,13 @@
+{
+  "name": "openexecution-adapter-catalog",
+  "private": true,
+  "description": "Static OpenExecution adapter metadata and scaffold documentation",
+  "license": "MIT",
+  "homepage": "https://idel.openat.nextera.one/adapters/",
+  "repository": "https://github.com/nextera-one/openexecution",
+  "scripts": {
+    "site:build": "node website/build.mjs",
+    "site:test": "node --test website/tests/*.test.mjs"
+  },
+  "engines": {"node": ">=22"}
+}
