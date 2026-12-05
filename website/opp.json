@@ -4,7 +4,7 @@
   "id": "urn:opp:project:nextera-one:openexecution",
   "owner": "https://github.com/nextera-one",
   "state": "active",
-  "updated_at": "2026-12-05T20:36:22Z",
+  "updated_at": "2026-12-05T21:00:04Z",
   "payload": {
     "title": "OpenExecution Adapter Catalog",
     "summary": "A catalog of platform adapter metadata and documented scaffolds for the OpenExecution Runtime.",
@@ -17,6 +17,6 @@
     },
     "license": "MIT",
     "license_scope": "project",
-    "deployment_status": "planned"
+    "deployment_status": "published"
   }
 }

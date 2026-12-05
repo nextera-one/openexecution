@@ -39,7 +39,7 @@ source authority while publishing its site under the runtime hostname.
 OPP record license scope is `project`: the user selected MIT for this metadata
 and documentation catalog. No umbrella release version/date is inferred from
 schema version, catalog update date, or individual adapter declarations.
-Deployment status remains planned until public verification.
+The shared destination has been publicly verified; deployment status is published.
 
 The runtime owns `/robots.txt`, sitemap assembly, HTTPS, and routing. This build
 creates no hosting resources and changes no domain registrations or DNS.
