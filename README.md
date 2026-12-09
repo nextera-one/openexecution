@@ -1,5 +1,11 @@
 # OpenExecution Adapter Store
 
+## Current maintenance scope
+
+This catalog is an IDEL runtime feature. Maintain the machine-readable adapter metadata and documented scaffolds consumed by the runtime.
+
+It is no longer developed or promoted as a separate platform. New adapter implementations need a concrete integration workflow; metadata and scaffolds must not be presented as working production connectors.
+
 Public adapter catalog for OpenExecution IDEL.
 
 Website: **https://idel.openat.nextera.one/adapters/**. The current six
