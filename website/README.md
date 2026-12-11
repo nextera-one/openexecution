@@ -43,3 +43,7 @@ The shared destination has been publicly verified; deployment status is publishe
 
 The runtime owns `/robots.txt`, sitemap assembly, HTTPS, and routing. This build
 creates no hosting resources and changes no domain registrations or DNS.
+
+## Appearance controls
+
+All current pages use the shared self-hosted Openat controller: light by default, explicit dark mode, and a local reading preference. The appearance choice stays on this origin; no tracking or external request is added. Core documentation remains readable without JavaScript. Mutable stylesheet/controller links carry content hashes.

@@ -27,7 +27,7 @@ test('metadata validation rejects malformed entries and traversal paths',()=>{
 test('catalog is readable without scripts and keeps every scaffold README',async()=>{
   const html=await readFile(join(defaultOutput,'index.html'),'utf8');
   assert.match(html,/All six adapter folders currently contain scaffold READMEs/);
-  assert.doesNotMatch(html,/<script(?! type="application\/ld\+json")\b|<iframe\b|\son[a-z]+\s*=/i);
+  assert.doesNotMatch(withoutAppearance(html),/<script(?! type="application\/ld\+json")\b|<iframe\b|\son[a-z]+\s*=/i);
   for(const a of metadata.adapters){
     assert.ok(html.includes(`id="${a.id}"`));assert.ok(html.includes(a.name));
     assert.deepEqual(await readFile(join(defaultOutput,'readmes',a.id+'.md')),await readFile(join(root,a.path,'README.md')));
@@ -50,9 +50,9 @@ test('subroot links and canonical URLs resolve only to published catalog files',
     assert.ok(html.includes(`href="${baseURL}${path}"`));
     assert.match(html,/<a class="skip" href="#main">/);
     assert.match(html,/<link rel="https:\/\/opp.openat.nextera.one\/relations\/project\/" type="application\/json" href="\/adapters\/opp.json">/);
-    assert.doesNotMatch(html,/<script(?! type="application\/ld\+json")\b|<iframe\b/i);
-    for(const [,url] of html.matchAll(/(?:href|src)="(\/adapters\/[^"#?]*)"/g)){
-      const target=join(defaultOutput,url.slice('/adapters/'.length));
+    assert.doesNotMatch(withoutAppearance(html),/<script(?! type="application\/ld\+json")\b|<iframe\b/i);
+    for(const [,url] of html.matchAll(/(?:href|src)="(\/adapters\/[^"#]*)"/g)){
+      const target=join(defaultOutput,new URL(url,baseURL).pathname.slice('/adapters/'.length));
       assert.ok(await stat(target).catch(()=>null),`${url} on ${path}`);
     }
   }
@@ -75,3 +75,11 @@ test('manifest pins provenance and lists only public static files with matching 
 test('builder rejects output targets outside the catalog directory',async()=>{
   await assert.rejects(build(join(root,'adapters')),/Website output must be build\/website/);
 });
+
+function withoutAppearance(html){
+ assert.match(html,/data-theme="light"/);assert.match(html,/data-reading="false"/);
+ assert.equal((html.match(/data-openat-theme(?=\s|>)/g)||[]).length,1);
+ assert.equal((html.match(/data-openat-reading(?=\s|>)/g)||[]).length,1);
+ assert.equal((html.match(/data-openat-js-notice/g)||[]).length,1);
+ return html.replace(/<script data-openat-reading-script src="\/(?:adapters\/)?openat-reading\.js\?v=[a-f0-9]{12}"><\/script>/g,'');
+}
